@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vibe Music | Feel The Beat</title>
+    <!-- Google Fonts: Poppins -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- Sidebar Navigation -->
+    <aside class="sidebar" id="sidebar">
+        <div class="logo">
+            <i class="fa-solid fa-compact-disc"></i>
+            <h2>Vibe Music</h2>
+        </div>
+        
+        <nav class="sidebar-nav">
+            <ul>
+                <li class="active"><a href="#"><i class="fa-solid fa-house"></i> Home</a></li>
+                <li><a href="#search"><i class="fa-solid fa-magnifying-glass"></i> Search</a></li>
+                <li><a href="#library"><i class="fa-solid fa-book"></i> Library</a></li>
+            </ul>
+            <div class="divider"></div>
+            <ul>
+                <li><a href="#"><i class="fa-solid fa-square-plus"></i> Create Playlist</a></li>
+                <li><a href="#"><i class="fa-solid fa-heart"></i> Liked Songs</a></li>
+            </ul>
+            <div class="divider"></div>
+            <ul>
+                <li><a href="#"><i class="fa-solid fa-gear"></i> Settings</a></li>
+            </ul>
+        </nav>
+    </aside>
+
+    <!-- Main Content Area -->
+    <main class="main-content">
+        
+        <!-- Sticky Navbar -->
+        <header class="navbar">
+            <div class="mobile-menu-btn" id="mobile-btn">
+                <i class="fa-solid fa-bars"></i>
+            </div>
+            
+            <div class="search-container">
+                <div class="search-bar">
+                    <i class="fa-solid fa-search"></i>
+                    <input type="text" id="search-input" autocomplete="off" placeholder="What do you want to listen to?">
+                </div>
+                <!-- Search Recommendations Dropdown -->
+                <div class="search-results" id="search-results"></div>
+            </div>
+            
+            <div class="nav-actions">
+                <button class="btn btn-outline premium-btn ripple">Explore Premium</button>
+                <button class="btn btn-text">Login</button>
+                <div class="user-profile">
+                    <img src="https://ui-avatars.com/api/?name=User&background=1DB954&color=fff" alt="User Profile">
+                </div>
+            </div>
+        </header>
+
+        <!-- Hero Section -->
+        <section class="hero fade-in">
+            <div class="hero-content">
+                <h1 class="hero-title">Feel The Beat</h1>
+                <p class="hero-subtitle">Listen to millions of songs anytime, anywhere. No interruptions.</p>
+                <div class="hero-buttons">
+                    <button class="btn btn-primary ripple" id="hero-play-btn"><i class="fa-solid fa-play"></i> Play Now</button>
+                    <button class="btn btn-outline ripple">Explore</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Dynamic Song Grid -->
+        <section class="section-container fade-in">
+            <h2 class="section-title">Recommended For You</h2>
+            <div class="card-grid" id="main-song-grid">
+                <!-- Songs will be injected here via JavaScript -->
+            </div>
+        </section>
+
+        <!-- Footer -->
+        <footer class="footer fade-in">
+            <div class="footer-links">
+                <div class="footer-column">
+                    <h4>Company</h4>
+                    <ul>
+                        <li><a href="#">About</a></li>
+                        <li><a href="#">Jobs</a></li>
+                        <li><a href="#">For the Record</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h4>Communities</h4>
+                    <ul>
+                        <li><a href="#">For Artists</a></li>
+                        <li><a href="#">Developers</a></li>
+                        <li><a href="#">Advertising</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h4>Useful Links</h4>
+                    <ul>
+                        <li><a href="#">Support</a></li>
+                        <li><a href="#">Free Mobile App</a></li>
+                    </ul>
+                </div>
+                <div class="footer-socials">
+                    <a href="#"><i class="fa-brands fa-instagram"></i></a>
+                    <a href="#"><i class="fa-brands fa-twitter"></i></a>
+                    <a href="#"><i class="fa-brands fa-facebook"></i></a>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <div class="legal-links">
+                    <a href="#">Legal</a>
+                    <a href="#">Privacy Center</a>
+                    <a href="#">Privacy Policy</a>
+                    <a href="#">Terms</a>
+                </div>
+                <p>&copy; 2026 Vibe Music. All rights reserved.</p>
+            </div>
+        </footer>
+
+    </main>
+
+    <!-- Music Player Footer -->
+    <div class="music-player">
+        <div class="player-song-info">
+            <img src="https://picsum.photos/id/200/50/50" id="player-cover" alt="Current Song">
+            <div class="song-details">
+                <h4 id="player-title">Select a song</h4>
+                <p id="player-artist">Artist</p>
+            </div>
+            <button class="like-btn" id="like-btn"><i class="fa-regular fa-heart"></i></button>
+        </div>
+        
+        <div class="player-controls-container">
+            <div class="player-controls">
+                <button><i class="fa-solid fa-shuffle"></i></button>
+                <button id="prev-btn"><i class="fa-solid fa-backward-step"></i></button>
+                <button class="play-pause-btn" id="main-play-btn"><i class="fa-solid fa-circle-play"></i></button>
+                <button id="next-btn"><i class="fa-solid fa-forward-step"></i></button>
+                <button><i class="fa-solid fa-repeat"></i></button>
+            </div>
+            <div class="progress-container">
+                <span class="time" id="current-time">0:00</span>
+                <div class="progress-bar-bg" id="progress-container">
+                    <div class="progress-bar-fill" id="progress-bar"></div>
+                </div>
+                <span class="time" id="total-duration">0:00</span>
+            </div>
+        </div>
+
+        <div class="player-volume">
+            <i class="fa-solid fa-volume-high" id="volume-icon"></i>
+            <div class="volume-bar-bg" id="volume-container">
+                <div class="volume-bar-fill" id="volume-bar"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Scroll to Top Button -->
+    <button class="scroll-top-btn" id="scroll-top"><i class="fa-solid fa-arrow-up"></i></button>
+
+    <!-- Custom JS -->
+    <script src="script.js"></script>
+</body>
+</html>
